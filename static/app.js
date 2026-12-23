@@ -25,6 +25,10 @@ const I18N = {
     alsoIn: (region, rank) => `${region}에서도 ${rank}위입니다. 두 시장 모두에서 AI가 추천합니다.`,
     onlyHere: (region) => `${region} 상위권에서는 뚜렷한 일치 항목이 없습니다. 이 시장에서만 두드러집니다.`,
     prevRank: (r) => `이전 순위 ${r}위`,
+    share: "🔗 이 비교 공유하기", copied: "링크가 복사됐습니다!",
+    insightNone: (n, ko, en) => `상위 ${n}개 중 겹치는 브랜드가 <strong>하나도 없습니다</strong>: 한국에서는 <strong>${ko}</strong>, 북미에서는 <strong>${en}</strong>가 AI의 선택입니다.`,
+    insightSome: (m, n, ko, en) => `상위 ${n}개 중 <strong>${m}개</strong>가 양쪽에 등장합니다. 1위는 한국 <strong>${ko}</strong>, 북미 <strong>${en}</strong>입니다.`,
+    insightSameLeader: (m, n, leader) => `<strong>${leader}</strong>가 양쪽 모두 1위입니다. 상위 ${n}개 중 <strong>${m}개</strong>가 겹칩니다.`,
   },
   en: {
     title: "Who does AI recommend?",
@@ -50,6 +54,10 @@ const I18N = {
     alsoIn: (region, rank) => `Also #${rank} in ${region}: AI recommends it in both markets.`,
     onlyHere: (region) => `No clear match in the ${region} top list: it stands out in this market only.`,
     prevRank: (r) => `Previously #${r}`,
+    share: "🔗 Share this comparison", copied: "Link copied!",
+    insightNone: (n, ko, en) => `<strong>Zero overlap</strong> in the top ${n}: AI picks <strong>${ko}</strong> in Korea and <strong>${en}</strong> in North America.`,
+    insightSome: (m, n, ko, en) => `<strong>${m} of the top ${n}</strong> appear in both markets. Leaders: <strong>${ko}</strong> in Korea, <strong>${en}</strong> in North America.`,
+    insightSameLeader: (m, n, leader) => `<strong>${leader}</strong> leads in both markets, with <strong>${m} of the top ${n}</strong> overlapping.`,
   },
   es: {
     title: "¿A quién recomienda la IA?",
@@ -75,6 +83,10 @@ const I18N = {
     alsoIn: (region, rank) => `También es nº ${rank} en ${region}: la IA la recomienda en ambos mercados.`,
     onlyHere: (region) => `Sin coincidencia clara en el top de ${region}: destaca solo en este mercado.`,
     prevRank: (r) => `Antes nº ${r}`,
+    share: "🔗 Compartir esta comparación", copied: "¡Enlace copiado!",
+    insightNone: (n, ko, en) => `<strong>Cero coincidencias</strong> en el top ${n}: la IA elige <strong>${ko}</strong> en Corea y <strong>${en}</strong> en Norteamérica.`,
+    insightSome: (m, n, ko, en) => `<strong>${m} del top ${n}</strong> aparecen en ambos mercados. Líderes: <strong>${ko}</strong> en Corea y <strong>${en}</strong> en Norteamérica.`,
+    insightSameLeader: (m, n, leader) => `<strong>${leader}</strong> lidera en ambos mercados, con <strong>${m} del top ${n}</strong> en común.`,
   },
 };
 
@@ -98,6 +110,7 @@ function renderChrome() {
   $("en-citations-title").textContent = t().citations;
   $("note").textContent = t().note;
   $("hint").textContent = t().hint;
+  $("share").textContent = t().share;
   document.querySelectorAll(".lang-switch button").forEach((b) =>
     b.classList.toggle("active", b.dataset.lang === lang));
   renderChips($("search").value);
@@ -177,9 +190,40 @@ function renderRegion(prefix, region, monthly) {
   });
 }
 
+function escapeHtml(str) {
+  return String(str ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function renderInsight(data) {
+  const ko = data.regions.ko.rankings;
+  const en = data.regions.en.rankings;
+  if (!ko.length || !en.length) { $("insight").innerHTML = ""; return; }
+  const n = Math.min(ko.length, en.length);
+  const matches = ko.filter((item) => findCounterpart("ko", item)).length;
+  const koLeader = escapeHtml(ko[0].name);
+  const enLeader = escapeHtml(en[0].name);
+  const sameLeader = !!findCounterpart("ko", ko[0]) &&
+    normalizeName(findCounterpart("ko", ko[0]).cand.name) === normalizeName(en[0].name);
+  $("insight").innerHTML = sameLeader
+    ? t().insightSameLeader(matches, n, koLeader)
+    : matches === 0
+      ? t().insightNone(n, koLeader, enLeader)
+      : t().insightSome(matches, n, koLeader, enLeader);
+}
+
+function syncUrl() {
+  const params = new URLSearchParams();
+  if (currentKey) params.set("category", currentKey);
+  params.set("lang", lang);
+  history.replaceState(null, "", `${location.pathname}?${params}`);
+}
+
 function renderCompare(data) {
   const cat = categories.find((c) => c.key === data.category) || data;
   $("category-name").textContent = categoryName(cat);
+  renderInsight(data);
+  syncUrl();
   renderRegion("ko", data.regions.ko, false);
   renderRegion("en", data.regions.en, true);
   $("mode").textContent = data.live ? t().live : t().sample;
@@ -299,15 +343,35 @@ async function loadCompare(key) {
 }
 
 async function init() {
+  const params = new URLSearchParams(location.search);
+  if (I18N[params.get("lang")]) lang = params.get("lang");
   const res = await fetch("/api/categories");
   const data = await res.json();
   categories = data.categories;
   renderChrome();
-  if (categories.length) loadCompare(categories[0].key);
+  const wanted = categories.find((c) => c.key === params.get("category"));
+  if (wanted) loadCompare(wanted.key);
+  else if (categories.length) loadCompare(categories[0].key);
 }
 
+$("share").addEventListener("click", async () => {
+  syncUrl();
+  const url = location.href;
+  try {
+    if (navigator.share) { await navigator.share({ title: document.title, url }); return; }
+    throw new Error("no native share");
+  } catch (err) {
+    if (err && err.name === "AbortError") return;
+    try {
+      await navigator.clipboard.writeText(url);
+      $("share").textContent = t().copied;
+      setTimeout(() => { $("share").textContent = t().share; }, 2000);
+    } catch (_) { prompt("URL", url); }
+  }
+});
+
 document.querySelectorAll(".lang-switch button").forEach((b) => {
-  b.onclick = () => { lang = b.dataset.lang; renderChrome(); };
+  b.onclick = () => { lang = b.dataset.lang; renderChrome(); syncUrl(); };
 });
 $("search").addEventListener("input", (e) => renderChips(e.target.value));
 
