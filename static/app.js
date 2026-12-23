@@ -9,6 +9,13 @@ const I18N = {
     searching: "GenRank에서 검색 중…",
     bothBadge: "양쪽 등장",
     totalBrands: (n) => `브랜드 ${n}개 중`,
+    findingsTitle: "주목할 만한 발견",
+    responses: (n) => `응답 ${n}건`,
+    findings: [
+      ["products-food-coffee", "☕ 커피: 겹치는 브랜드 0개", "한국은 스타벅스, 북미는 Café Bustelo가 1위"],
+      ["products-electronics-phones", "📱 스마트폰: 같은 1위", "갤럭시 S26 울트라가 양쪽 모두 정상"],
+      ["services-financial-banks", "🏦 은행: 완전히 다른 시장", "카카오뱅크 vs Ally — 겹침 없음"],
+    ],
     howTitle: "어떻게 작동하나요?",
     howBody: "GenRank는 AI에게 카테고리별 추천 질문을 던지고, 답변에 등장하는 브랜드와 인용 출처를 집계합니다. 한국 지수는 주간, 북미 지수는 월간으로 갱신되며 방법론 버전이 다를 수 있어, 이 앱은 점수가 아닌 순위와 존재 여부를 비교합니다. 브랜드를 누르면 상세 정보를 볼 수 있습니다.",
     korea: "🇰🇷 한국",
@@ -44,6 +51,13 @@ const I18N = {
     searching: "Searching GenRank…",
     bothBadge: "in both",
     totalBrands: (n) => `of ${n} brands`,
+    findingsTitle: "Findings worth a look",
+    responses: (n) => `${n} responses`,
+    findings: [
+      ["products-food-coffee", "☕ Coffee: zero overlap", "Starbucks leads Korea, Café Bustelo North America"],
+      ["products-electronics-phones", "📱 Smartphones: same leader", "Galaxy S26 Ultra tops both markets"],
+      ["services-financial-banks", "🏦 Banks: different worlds", "KakaoBank vs Ally — no overlap"],
+    ],
     howTitle: "How does this work?",
     howBody: "GenRank asks AI systems recommendation questions per category and aggregates the brands in their answers plus the sources they cite. The Korea index updates weekly and North America monthly, with different methodology versions, so this app compares ranks and presence, not raw scores. Tap any brand for its detail sheet.",
     korea: "🇰🇷 Korea",
@@ -79,6 +93,13 @@ const I18N = {
     searching: "Buscando en GenRank…",
     bothBadge: "en ambos",
     totalBrands: (n) => `de ${n} marcas`,
+    findingsTitle: "Hallazgos que vale la pena ver",
+    responses: (n) => `${n} respuestas`,
+    findings: [
+      ["products-food-coffee", "☕ Café: cero coincidencias", "Starbucks lidera Corea, Café Bustelo Norteamérica"],
+      ["products-electronics-phones", "📱 Smartphones: mismo líder", "Galaxy S26 Ultra manda en ambos mercados"],
+      ["services-financial-banks", "🏦 Bancos: mundos distintos", "KakaoBank frente a Ally, sin solape"],
+    ],
     howTitle: "¿Cómo funciona?",
     howBody: "GenRank hace preguntas de recomendación a sistemas de IA por categoría y agrega las marcas de sus respuestas y las fuentes que citan. El índice de Corea se actualiza semanalmente y el de Norteamérica mensualmente, con versiones de metodología distintas, así que esta app compara rangos y presencia, no puntuaciones brutas. Toca una marca para ver su ficha.",
     korea: "🇰🇷 Corea",
@@ -132,6 +153,17 @@ function renderChrome() {
   $("hint").textContent = t().hint;
   $("share").textContent = t().share;
   $("how-title").textContent = t().howTitle;
+  $("findings-title").textContent = t().findingsTitle;
+  const fg = $("findings"); fg.innerHTML = "";
+  for (const [key, title, body] of t().findings) {
+    const card = document.createElement("button");
+    card.type = "button"; card.className = "finding";
+    const strong = document.createElement("strong"); strong.textContent = title;
+    const span = document.createElement("span"); span.textContent = body;
+    card.append(strong, span);
+    card.addEventListener("click", () => loadCompare(key));
+    fg.append(card);
+  }
   $("how-body").textContent = t().howBody;
   document.querySelectorAll(".lang-switch button").forEach((b) =>
     b.classList.toggle("active", b.dataset.lang === lang));
@@ -234,9 +266,21 @@ function renderRegion(prefix, region, monthly) {
   });
   const cit = $(prefix + "-citations");
   cit.innerHTML = "";
-  (region.citations || []).forEach((d) => {
+  const cites = region.citations || [];
+  const maxResp = Math.max(1, ...cites.map((d) => d.responses || 0));
+  cites.forEach((d) => {
     const li = document.createElement("li");
-    li.textContent = d.responses ? `${d.domain} · ${d.responses}` : d.domain;
+    const head = document.createElement("div"); head.className = "cite-head";
+    const name = document.createElement("span"); name.textContent = d.domain; head.append(name);
+    if (d.type) { const ty = document.createElement("span"); ty.className = "cite-type"; ty.textContent = d.type; head.append(ty); }
+    if (d.responses != null) { const r = document.createElement("span"); r.className = "cite-resp"; r.textContent = t().responses(d.responses); head.append(r); }
+    li.append(head);
+    if (d.responses != null) {
+      const bar = document.createElement("div"); bar.className = "cite-bar";
+      const fill = document.createElement("div"); fill.className = "cite-fill";
+      fill.style.width = Math.round((d.responses / maxResp) * 100) + "%";
+      bar.append(fill); li.append(bar);
+    }
     cit.appendChild(li);
   });
 }
@@ -423,6 +467,17 @@ $("share").addEventListener("click", async () => {
       $("share").textContent = t().copied;
       setTimeout(() => { $("share").textContent = t().share;
   $("how-title").textContent = t().howTitle;
+  $("findings-title").textContent = t().findingsTitle;
+  const fg = $("findings"); fg.innerHTML = "";
+  for (const [key, title, body] of t().findings) {
+    const card = document.createElement("button");
+    card.type = "button"; card.className = "finding";
+    const strong = document.createElement("strong"); strong.textContent = title;
+    const span = document.createElement("span"); span.textContent = body;
+    card.append(strong, span);
+    card.addEventListener("click", () => loadCompare(key));
+    fg.append(card);
+  }
   $("how-body").textContent = t().howBody; }, 2000);
     } catch (_) { prompt("URL", url); }
   }

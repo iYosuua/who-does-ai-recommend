@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#0d1021"/>
+<rect x="60" y="60" width="1080" height="510" rx="40" fill="#171b30" stroke="#7c5cff" stroke-width="3"/>
+<text x="100" y="180" font-family="sans-serif" font-size="64" font-weight="bold" fill="#eef0ff">Who does AI recommend?</text>
+<text x="100" y="255" font-family="sans-serif" font-size="44" font-weight="bold" fill="#3ddc97">Korea vs North America</text>
+<text x="100" y="340" font-family="sans-serif" font-size="30" fill="#9aa3c7">Which brands does AI recommend in each market,</text>
+<text x="100" y="385" font-family="sans-serif" font-size="30" fill="#9aa3c7">and which sources does it cite?</text>
+<text x="100" y="490" font-family="sans-serif" font-size="28" font-weight="bold" fill="#ffd166">Live GenRank API data · Source: GenRank.com</text>
+</svg>
