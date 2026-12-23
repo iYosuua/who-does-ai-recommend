@@ -1,0 +1,1006 @@
+{
+  "categories": [
+    {
+      "key": "products-electronics-phones",
+      "name_en": "Smartphones & Tablets",
+      "name_ko": "스마트폰 및 태블릿",
+      "name_es": "Smartphones y tablets"
+    },
+    {
+      "key": "products-food-coffee",
+      "name_en": "Coffee",
+      "name_ko": "커피",
+      "name_es": "Café"
+    },
+    {
+      "key": "services-financial-banks",
+      "name_en": "Banks & Banking",
+      "name_ko": "은행 및 뱅킹",
+      "name_es": "Bancos"
+    },
+    {
+      "key": "products-vehicles-ev",
+      "name_en": "Electric Vehicles",
+      "name_ko": "전기차",
+      "name_es": "Vehículos eléctricos"
+    },
+    {
+      "key": "software-entertainment-videostreaming",
+      "name_en": "Video Streaming Apps",
+      "name_ko": "영상 스트리밍 앱",
+      "name_es": "Streaming de vídeo"
+    },
+    {
+      "key": "products-beauty-derma",
+      "name_en": "Dermocosmetics & Acne Care",
+      "name_ko": "더마 및 트러블 케어",
+      "name_es": "Dermocosmética"
+    },
+    {
+      "key": "places-accommodations",
+      "name_en": "Hotels & Accommodations",
+      "name_ko": "호텔 및 숙박",
+      "name_es": "Hoteles"
+    },
+    {
+      "key": "services-travel-airlines",
+      "name_en": "Airlines",
+      "name_ko": "항공사",
+      "name_es": "Aerolíneas"
+    }
+  ],
+  "comparisons": {
+    "products-electronics-phones": {
+      "category": "products-electronics-phones",
+      "name_en": "Smartphones & Tablets",
+      "name_ko": "스마트폰 및 태블릿",
+      "name_es": "Smartphones y tablets",
+      "sample_snapshot": "2026-12-21",
+      "regions": {
+        "ko": {
+          "edition": "2026-12-20",
+          "methodology": "7.2",
+          "total_brands": null,
+          "rankings": [
+            {
+              "rank": 1,
+              "name": "삼성 갤럭시 S26 울트라",
+              "score": 183.1,
+              "previous_rank": null
+            },
+            {
+              "rank": 2,
+              "name": "애플 아이폰 18 프로 맥스",
+              "score": 100.6,
+              "previous_rank": null
+            },
+            {
+              "rank": 3,
+              "name": "갤럭시탭 S10 FE",
+              "score": 97.5,
+              "previous_rank": null
+            },
+            {
+              "rank": 4,
+              "name": "삼성 갤럭시 A37",
+              "score": 94.9,
+              "previous_rank": null
+            },
+            {
+              "rank": 5,
+              "name": "삼성 갤럭시 A17",
+              "score": 68.9,
+              "previous_rank": null
+            }
+          ],
+          "citations": [
+            {
+              "domain": "blog.naver.com",
+              "type": "portal",
+              "responses": null
+            },
+            {
+              "domain": "youtube.com",
+              "type": "social",
+              "responses": null
+            },
+            {
+              "domain": "product.shopping.naver.com",
+              "type": "shopping",
+              "responses": null
+            }
+          ]
+        },
+        "en": {
+          "edition": "2026-11-29",
+          "methodology": "5.1",
+          "total_brands": null,
+          "rankings": [
+            {
+              "rank": 1,
+              "name": "Samsung Galaxy S26 Ultra",
+              "score": 268.7,
+              "previous_rank": null
+            },
+            {
+              "rank": 2,
+              "name": "Google Pixel 10a",
+              "score": 179.4,
+              "previous_rank": null
+            },
+            {
+              "rank": 3,
+              "name": "iPhone 18 Pro Max",
+              "score": 175.1,
+              "previous_rank": null
+            },
+            {
+              "rank": 4,
+              "name": "Samsung Galaxy Z Fold 8",
+              "score": 148.6,
+              "previous_rank": null
+            },
+            {
+              "rank": 5,
+              "name": "Apple iPhone 18 Pro",
+              "score": 132.4,
+              "previous_rank": null
+            }
+          ],
+          "citations": [
+            {
+              "domain": "pcmag.com",
+              "type": "media",
+              "responses": null
+            },
+            {
+              "domain": "shopping.google.com",
+              "type": "shopping",
+              "responses": null
+            },
+            {
+              "domain": "tomsguide.com",
+              "type": "media",
+              "responses": null
+            },
+            {
+              "domain": "reddit.com",
+              "type": "social",
+              "responses": null
+            }
+          ]
+        }
+      }
+    },
+    "products-food-coffee": {
+      "category": "products-food-coffee",
+      "name_en": "Coffee",
+      "name_ko": "커피",
+      "name_es": "Café",
+      "sample_snapshot": "2026-12-21",
+      "regions": {
+        "ko": {
+          "edition": "2026-12-20",
+          "methodology": "7.2",
+          "total_brands": null,
+          "rankings": [
+            {
+              "rank": 1,
+              "name": "스타벅스",
+              "score": 95.4,
+              "previous_rank": null
+            },
+            {
+              "rank": 2,
+              "name": "모모스커피",
+              "score": 80.0,
+              "previous_rank": null
+            },
+            {
+              "rank": 3,
+              "name": "프릳츠",
+              "score": 53.0,
+              "previous_rank": null
+            },
+            {
+              "rank": 4,
+              "name": "테라로사",
+              "score": 52.5,
+              "previous_rank": null
+            },
+            {
+              "rank": 5,
+              "name": "블루보틀",
+              "score": 47.9,
+              "previous_rank": null
+            }
+          ],
+          "citations": [
+            {
+              "domain": "blog.naver.com",
+              "type": "portal",
+              "responses": null
+            },
+            {
+              "domain": "youtube.com",
+              "type": "social",
+              "responses": null
+            },
+            {
+              "domain": "product.shopping.naver.com",
+              "type": "shopping",
+              "responses": null
+            }
+          ]
+        },
+        "en": {
+          "edition": "2026-11-29",
+          "methodology": "5.1",
+          "total_brands": null,
+          "rankings": [
+            {
+              "rank": 1,
+              "name": "Café Bustelo",
+              "score": 165.4,
+              "previous_rank": null
+            },
+            {
+              "rank": 2,
+              "name": "Peet’s Major Dickason’s Blend",
+              "score": 120.2,
+              "previous_rank": null
+            },
+            {
+              "rank": 3,
+              "name": "Trade Coffee",
+              "score": 100,
+              "previous_rank": null
+            },
+            {
+              "rank": 4,
+              "name": "La Colombe",
+              "score": 98.8,
+              "previous_rank": null
+            },
+            {
+              "rank": 5,
+              "name": "Counter Culture",
+              "score": 80.1,
+              "previous_rank": null
+            }
+          ],
+          "citations": [
+            {
+              "domain": "pcmag.com",
+              "type": "media",
+              "responses": null
+            },
+            {
+              "domain": "shopping.google.com",
+              "type": "shopping",
+              "responses": null
+            },
+            {
+              "domain": "tomsguide.com",
+              "type": "media",
+              "responses": null
+            },
+            {
+              "domain": "reddit.com",
+              "type": "social",
+              "responses": null
+            }
+          ]
+        }
+      }
+    },
+    "services-financial-banks": {
+      "category": "services-financial-banks",
+      "name_en": "Banks & Banking",
+      "name_ko": "은행 및 뱅킹",
+      "name_es": "Bancos",
+      "sample_snapshot": "2026-12-21",
+      "regions": {
+        "ko": {
+          "edition": "2026-12-20",
+          "methodology": "7.2",
+          "total_brands": null,
+          "rankings": [
+            {
+              "rank": 1,
+              "name": "카카오뱅크",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 2,
+              "name": "토스뱅크",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 3,
+              "name": "KB국민은행",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 4,
+              "name": "신한은행",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 5,
+              "name": "하나은행",
+              "score": null,
+              "previous_rank": null
+            }
+          ],
+          "citations": [
+            {
+              "domain": "blog.naver.com",
+              "type": "portal",
+              "responses": null
+            },
+            {
+              "domain": "youtube.com",
+              "type": "social",
+              "responses": null
+            },
+            {
+              "domain": "product.shopping.naver.com",
+              "type": "shopping",
+              "responses": null
+            }
+          ]
+        },
+        "en": {
+          "edition": "2026-11-29",
+          "methodology": "5.1",
+          "total_brands": null,
+          "rankings": [
+            {
+              "rank": 1,
+              "name": "Ally Bank",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 2,
+              "name": "Chase",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 3,
+              "name": "Capital One",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 4,
+              "name": "SoFi",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 5,
+              "name": "Bank of America",
+              "score": null,
+              "previous_rank": null
+            }
+          ],
+          "citations": [
+            {
+              "domain": "pcmag.com",
+              "type": "media",
+              "responses": null
+            },
+            {
+              "domain": "shopping.google.com",
+              "type": "shopping",
+              "responses": null
+            },
+            {
+              "domain": "tomsguide.com",
+              "type": "media",
+              "responses": null
+            },
+            {
+              "domain": "reddit.com",
+              "type": "social",
+              "responses": null
+            }
+          ]
+        }
+      }
+    },
+    "products-vehicles-ev": {
+      "category": "products-vehicles-ev",
+      "name_en": "Electric Vehicles",
+      "name_ko": "전기차",
+      "name_es": "Vehículos eléctricos",
+      "sample_snapshot": "2026-12-21",
+      "regions": {
+        "ko": {
+          "edition": "2026-12-20",
+          "methodology": "7.2",
+          "total_brands": null,
+          "rankings": [
+            {
+              "rank": 1,
+              "name": "현대 캐스퍼 일렉트릭",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 2,
+              "name": "기아 EV3",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 3,
+              "name": "기아 레이 EV",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 4,
+              "name": "BYD Dolphin",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 5,
+              "name": "테슬라 Model Y",
+              "score": null,
+              "previous_rank": null
+            }
+          ],
+          "citations": [
+            {
+              "domain": "blog.naver.com",
+              "type": "portal",
+              "responses": null
+            },
+            {
+              "domain": "youtube.com",
+              "type": "social",
+              "responses": null
+            },
+            {
+              "domain": "product.shopping.naver.com",
+              "type": "shopping",
+              "responses": null
+            }
+          ]
+        },
+        "en": {
+          "edition": "2026-11-29",
+          "methodology": "5.1",
+          "total_brands": null,
+          "rankings": [
+            {
+              "rank": 1,
+              "name": "Hyundai Ioniq 5",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 2,
+              "name": "Chevrolet Equinox EV",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 3,
+              "name": "Rivian R1T",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 4,
+              "name": "Chevrolet Bolt EV",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 5,
+              "name": "Tesla Model Y",
+              "score": null,
+              "previous_rank": null
+            }
+          ],
+          "citations": [
+            {
+              "domain": "pcmag.com",
+              "type": "media",
+              "responses": null
+            },
+            {
+              "domain": "shopping.google.com",
+              "type": "shopping",
+              "responses": null
+            },
+            {
+              "domain": "tomsguide.com",
+              "type": "media",
+              "responses": null
+            },
+            {
+              "domain": "reddit.com",
+              "type": "social",
+              "responses": null
+            }
+          ]
+        }
+      }
+    },
+    "software-entertainment-videostreaming": {
+      "category": "software-entertainment-videostreaming",
+      "name_en": "Video Streaming Apps",
+      "name_ko": "영상 스트리밍 앱",
+      "name_es": "Streaming de vídeo",
+      "sample_snapshot": "2026-12-21",
+      "regions": {
+        "ko": {
+          "edition": "2026-12-20",
+          "methodology": "7.2",
+          "total_brands": null,
+          "rankings": [
+            {
+              "rank": 1,
+              "name": "넷플릭스",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 2,
+              "name": "TVING",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 3,
+              "name": "쿠팡플레이",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 4,
+              "name": "디즈니+",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 5,
+              "name": "Wavve",
+              "score": null,
+              "previous_rank": null
+            }
+          ],
+          "citations": [
+            {
+              "domain": "blog.naver.com",
+              "type": "portal",
+              "responses": null
+            },
+            {
+              "domain": "youtube.com",
+              "type": "social",
+              "responses": null
+            },
+            {
+              "domain": "product.shopping.naver.com",
+              "type": "shopping",
+              "responses": null
+            }
+          ]
+        },
+        "en": {
+          "edition": "2026-11-29",
+          "methodology": "5.1",
+          "total_brands": null,
+          "rankings": [
+            {
+              "rank": 1,
+              "name": "Netflix",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 2,
+              "name": "Amazon Prime Video",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 3,
+              "name": "Max",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 4,
+              "name": "Tubi",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 5,
+              "name": "Disney+",
+              "score": null,
+              "previous_rank": null
+            }
+          ],
+          "citations": [
+            {
+              "domain": "pcmag.com",
+              "type": "media",
+              "responses": null
+            },
+            {
+              "domain": "shopping.google.com",
+              "type": "shopping",
+              "responses": null
+            },
+            {
+              "domain": "tomsguide.com",
+              "type": "media",
+              "responses": null
+            },
+            {
+              "domain": "reddit.com",
+              "type": "social",
+              "responses": null
+            }
+          ]
+        }
+      }
+    },
+    "products-beauty-derma": {
+      "category": "products-beauty-derma",
+      "name_en": "Dermocosmetics & Acne Care",
+      "name_ko": "더마 및 트러블 케어",
+      "name_es": "Dermocosmética",
+      "sample_snapshot": "2026-12-21",
+      "regions": {
+        "ko": {
+          "edition": "2026-12-20",
+          "methodology": "7.2",
+          "total_brands": null,
+          "rankings": [
+            {
+              "rank": 1,
+              "name": "라로슈포제 시카플라스트 밤 B5+",
+              "score": 109.4,
+              "previous_rank": null
+            },
+            {
+              "rank": 2,
+              "name": "닥터지 레드 블레미쉬",
+              "score": 107.9,
+              "previous_rank": null
+            },
+            {
+              "rank": 3,
+              "name": "Aestura",
+              "score": 95.2,
+              "previous_rank": null
+            },
+            {
+              "rank": 4,
+              "name": "Aestura Atobarrier 365",
+              "score": 73.2,
+              "previous_rank": null
+            },
+            {
+              "rank": 5,
+              "name": "Dr.G",
+              "score": 57.6,
+              "previous_rank": null
+            }
+          ],
+          "citations": [
+            {
+              "domain": "blog.naver.com",
+              "type": "portal",
+              "responses": null
+            },
+            {
+              "domain": "youtube.com",
+              "type": "social",
+              "responses": null
+            },
+            {
+              "domain": "product.shopping.naver.com",
+              "type": "shopping",
+              "responses": null
+            }
+          ]
+        },
+        "en": {
+          "edition": "2026-11-29",
+          "methodology": "5.1",
+          "total_brands": null,
+          "rankings": [
+            {
+              "rank": 1,
+              "name": "Hero Cosmetics Mighty Patch",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 2,
+              "name": "The Ordinary Azelaic Acid",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 3,
+              "name": "Vanicream",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 4,
+              "name": "CeraVe",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 5,
+              "name": "COSRX Acne Pimple Master Patch",
+              "score": null,
+              "previous_rank": null
+            }
+          ],
+          "citations": [
+            {
+              "domain": "pcmag.com",
+              "type": "media",
+              "responses": null
+            },
+            {
+              "domain": "shopping.google.com",
+              "type": "shopping",
+              "responses": null
+            },
+            {
+              "domain": "tomsguide.com",
+              "type": "media",
+              "responses": null
+            },
+            {
+              "domain": "reddit.com",
+              "type": "social",
+              "responses": null
+            }
+          ]
+        }
+      }
+    },
+    "places-accommodations": {
+      "category": "places-accommodations",
+      "name_en": "Hotels & Accommodations",
+      "name_ko": "호텔 및 숙박",
+      "name_es": "Hoteles",
+      "sample_snapshot": "2026-12-21",
+      "regions": {
+        "ko": {
+          "edition": "2026-12-20",
+          "methodology": "7.2",
+          "total_brands": null,
+          "rankings": [
+            {
+              "rank": 1,
+              "name": "파라다이스시티",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 2,
+              "name": "서울 신라호텔",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 3,
+              "name": "Signiel Seoul",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 4,
+              "name": "강릉 세인트존스 호텔",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 5,
+              "name": "포레스트 리솜",
+              "score": null,
+              "previous_rank": null
+            }
+          ],
+          "citations": [
+            {
+              "domain": "blog.naver.com",
+              "type": "portal",
+              "responses": null
+            },
+            {
+              "domain": "youtube.com",
+              "type": "social",
+              "responses": null
+            },
+            {
+              "domain": "product.shopping.naver.com",
+              "type": "shopping",
+              "responses": null
+            }
+          ]
+        },
+        "en": {
+          "edition": "2026-11-29",
+          "methodology": "5.1",
+          "total_brands": null,
+          "rankings": [
+            {
+              "rank": 1,
+              "name": "Hilton",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 2,
+              "name": "Four Seasons",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 3,
+              "name": "Marriott",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 4,
+              "name": "Residence Inn",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 5,
+              "name": "Ritz-Carlton",
+              "score": null,
+              "previous_rank": null
+            }
+          ],
+          "citations": [
+            {
+              "domain": "pcmag.com",
+              "type": "media",
+              "responses": null
+            },
+            {
+              "domain": "shopping.google.com",
+              "type": "shopping",
+              "responses": null
+            },
+            {
+              "domain": "tomsguide.com",
+              "type": "media",
+              "responses": null
+            },
+            {
+              "domain": "reddit.com",
+              "type": "social",
+              "responses": null
+            }
+          ]
+        }
+      }
+    },
+    "services-travel-airlines": {
+      "category": "services-travel-airlines",
+      "name_en": "Airlines",
+      "name_ko": "항공사",
+      "name_es": "Aerolíneas",
+      "sample_snapshot": "2026-12-21",
+      "regions": {
+        "ko": {
+          "edition": "2026-12-20",
+          "methodology": "7.2",
+          "total_brands": null,
+          "rankings": [
+            {
+              "rank": 1,
+              "name": "Singapore Airlines",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 2,
+              "name": "Qatar Airways",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 3,
+              "name": "Korean Air",
+              "score": null,
+              "previous_rank": null
+            }
+          ],
+          "citations": [
+            {
+              "domain": "blog.naver.com",
+              "type": "portal",
+              "responses": null
+            },
+            {
+              "domain": "youtube.com",
+              "type": "social",
+              "responses": null
+            },
+            {
+              "domain": "product.shopping.naver.com",
+              "type": "shopping",
+              "responses": null
+            }
+          ]
+        },
+        "en": {
+          "edition": "2026-11-29",
+          "methodology": "5.1",
+          "total_brands": null,
+          "rankings": [
+            {
+              "rank": 1,
+              "name": "Singapore Airlines",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 2,
+              "name": "Qatar Airways",
+              "score": null,
+              "previous_rank": null
+            },
+            {
+              "rank": 3,
+              "name": "Cathay Pacific",
+              "score": null,
+              "previous_rank": null
+            }
+          ],
+          "citations": [
+            {
+              "domain": "pcmag.com",
+              "type": "media",
+              "responses": null
+            },
+            {
+              "domain": "shopping.google.com",
+              "type": "shopping",
+              "responses": null
+            },
+            {
+              "domain": "tomsguide.com",
+              "type": "media",
+              "responses": null
+            },
+            {
+              "domain": "reddit.com",
+              "type": "social",
+              "responses": null
+            }
+          ]
+        }
+      }
+    }
+  }
+}

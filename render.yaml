@@ -1,0 +1,15 @@
+# Render Blueprint: one-click deploy of the GenRank MVP.
+# The API key is entered in Render's dashboard (sync: false = never in git).
+services:
+  - type: web
+    name: who-does-ai-recommend
+    env: python
+    plan: free
+    buildCommand: "python3 -m py_compile server.py"
+    startCommand: "python3 server.py"
+    healthCheckPath: /api/categories
+    envVars:
+      - key: GENRANK_API_KEY
+        sync: false
+      - key: CACHE_TTL_SECONDS
+        value: "21600"

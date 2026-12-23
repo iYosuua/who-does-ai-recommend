@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI는 누구를 추천할까? — Who does AI recommend?</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button data-lang="ko" class="active">한국어</button>
+    <button data-lang="en">English</button>
+    <button data-lang="es">Español</button>
+  </div>
+  <h1 id="title"></h1>
+  <p id="subtitle" class="subtitle"></p>
+</header>
+
+<main>
+  <section class="picker">
+    <input id="search" type="search" autocomplete="off">
+    <div id="chips" class="chips"></div>
+  </section>
+
+  <p id="status" class="status"></p>
+  <h2 id="category-name"></h2>
+
+  <section class="compare">
+    <article class="region ko">
+      <h3 id="ko-title"></h3>
+      <p class="meta" id="ko-meta"></p>
+      <ol id="ko-list" class="ranking"></ol>
+      <h4 id="ko-citations-title"></h4>
+      <ul id="ko-citations" class="citations"></ul>
+    </article>
+    <article class="region en">
+      <h3 id="en-title"></h3>
+      <p class="meta" id="en-meta"></p>
+      <ol id="en-list" class="ranking"></ol>
+      <h4 id="en-citations-title"></h4>
+      <ul id="en-citations" class="citations"></ul>
+    </article>
+  </section>
+
+  <p id="hint" class="hint"></p>
+
+  <section id="brand-sheet" class="brand-sheet" hidden aria-live="polite">
+    <button id="brand-close" class="brand-close" aria-label="Close">✕</button>
+    <p id="brand-kicker" class="brand-kicker"></p>
+    <h3 id="brand-name"></h3>
+    <div id="brand-facts" class="brand-facts"></div>
+    <p id="brand-verdict" class="brand-verdict"></p>
+    <h4 id="brand-citations-title"></h4>
+    <ul id="brand-citations" class="citations"></ul>
+  </section>
+
+  <p id="note" class="note"></p>
+</main>
+
+<footer>
+  <span>Source: GenRank.com</span>
+  <span id="mode"></span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
