@@ -7,6 +7,10 @@ const I18N = {
     search: "카테고리 검색… (예: 치킨, 병원, 커피)",
     noResults: "검색 결과가 없습니다. 다른 단어로 시도해 보세요.",
     searching: "GenRank에서 검색 중…",
+    bothBadge: "양쪽 등장",
+    totalBrands: (n) => `브랜드 ${n}개 중`,
+    howTitle: "어떻게 작동하나요?",
+    howBody: "GenRank는 AI에게 카테고리별 추천 질문을 던지고, 답변에 등장하는 브랜드와 인용 출처를 집계합니다. 한국 지수는 주간, 북미 지수는 월간으로 갱신되며 방법론 버전이 다를 수 있어, 이 앱은 점수가 아닌 순위와 존재 여부를 비교합니다. 브랜드를 누르면 상세 정보를 볼 수 있습니다.",
     korea: "🇰🇷 한국",
     northAmerica: "🇺🇸 북미",
     edition: (d, m) => `에디션 ${d ?? "-"} · 방법론 ${m ?? "-"} · 주간 지수`,
@@ -38,6 +42,10 @@ const I18N = {
     search: "Search any category… (e.g. chicken, hospitals, coffee)",
     noResults: "No categories found. Try another word.",
     searching: "Searching GenRank…",
+    bothBadge: "in both",
+    totalBrands: (n) => `of ${n} brands`,
+    howTitle: "How does this work?",
+    howBody: "GenRank asks AI systems recommendation questions per category and aggregates the brands in their answers plus the sources they cite. The Korea index updates weekly and North America monthly, with different methodology versions, so this app compares ranks and presence, not raw scores. Tap any brand for its detail sheet.",
     korea: "🇰🇷 Korea",
     northAmerica: "🇺🇸 North America",
     edition: (d, m) => `Edition ${d ?? "-"} · methodology ${m ?? "-"} · weekly index`,
@@ -69,6 +77,10 @@ const I18N = {
     search: "Busca cualquier categoría… (ej. pollo, hospitales, café)",
     noResults: "Sin resultados. Prueba con otra palabra.",
     searching: "Buscando en GenRank…",
+    bothBadge: "en ambos",
+    totalBrands: (n) => `de ${n} marcas`,
+    howTitle: "¿Cómo funciona?",
+    howBody: "GenRank hace preguntas de recomendación a sistemas de IA por categoría y agrega las marcas de sus respuestas y las fuentes que citan. El índice de Corea se actualiza semanalmente y el de Norteamérica mensualmente, con versiones de metodología distintas, así que esta app compara rangos y presencia, no puntuaciones brutas. Toca una marca para ver su ficha.",
     korea: "🇰🇷 Corea",
     northAmerica: "🇺🇸 Norteamérica",
     edition: (d, m) => `Edición ${d ?? "-"} · metodología ${m ?? "-"} · índice semanal`,
@@ -119,6 +131,8 @@ function renderChrome() {
   $("note").textContent = t().note;
   $("hint").textContent = t().hint;
   $("share").textContent = t().share;
+  $("how-title").textContent = t().howTitle;
+  $("how-body").textContent = t().howBody;
   document.querySelectorAll(".lang-switch button").forEach((b) =>
     b.classList.toggle("active", b.dataset.lang === lang));
   renderChips($("search").value);
@@ -162,9 +176,10 @@ function barWidth(item, leaderScore, index) {
 }
 
 function renderRegion(prefix, region, monthly) {
-  $(prefix + "-meta").textContent = monthly
+  $(prefix + "-meta").textContent = (monthly
     ? t().editionMonthly(region.edition, region.methodology)
-    : t().edition(region.edition, region.methodology);
+    : t().edition(region.edition, region.methodology))
+    + (region.total_brands ? ` · ${t().totalBrands(region.total_brands)}` : "");
   const list = $(prefix + "-list");
   list.innerHTML = "";
   const leaderScore = region.rankings.length ? region.rankings[0].score : null;
@@ -193,6 +208,19 @@ function renderRegion(prefix, region, monthly) {
       move.textContent = diff > 0 ? `▲${diff}` : diff < 0 ? `▼${-diff}` : "–";
       move.title = t().prevRank(item.previous_rank);
       row.append(move);
+    }
+    if (item.score != null) {
+      const score = document.createElement("span");
+      score.className = "score";
+      score.textContent = Number(item.score).toFixed(1);
+      row.append(score);
+    }
+    if (currentData && findCounterpart(prefix, item)) {
+      const badge = document.createElement("span");
+      badge.className = "both-badge";
+      badge.textContent = "✓ " + t().bothBadge;
+      row.append(badge);
+      li.classList.add("both");
     }
     const bar = document.createElement("div");
     bar.className = "bar";
@@ -393,7 +421,9 @@ $("share").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(url);
       $("share").textContent = t().copied;
-      setTimeout(() => { $("share").textContent = t().share; }, 2000);
+      setTimeout(() => { $("share").textContent = t().share;
+  $("how-title").textContent = t().howTitle;
+  $("how-body").textContent = t().howBody; }, 2000);
     } catch (_) { prompt("URL", url); }
   }
 });
