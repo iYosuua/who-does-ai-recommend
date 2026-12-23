@@ -95,3 +95,9 @@ footer {
 #share { background: transparent; color: var(--muted); border: 1px solid #343a5e;
   border-radius: 999px; padding: 7px 16px; cursor: pointer; font-size: 14px; }
 #share:hover { border-color: var(--accent); color: var(--text); }
+
+.move { font-size: 13px; font-weight: 700; white-space: nowrap; }
+.move.up { color: #3ddc97; }
+.move.down { color: #ff7a90; }
+.move.flat { color: var(--muted); }
+.no-results { color: var(--muted); }

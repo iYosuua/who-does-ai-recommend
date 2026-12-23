@@ -38,7 +38,9 @@ GENRANK_API_KEY=grk_... python3 server.py
 ```
 
 The backend then calls `https://www.genrank.com/api/v2`
-(`GET /categories/{key}/rankings` and `/citations` for `ko` and `en`,
+(`GET /categories?q=` search merged across `ko`/`en`, plus
+`/categories/{key}/rankings` top 10 with previous-rank movement and
+`/citations` for `ko` and `en`,
 `Authorization: Bearer <key>`), spacing calls ~2 s apart (contest limit
 30/min) and caching each category in memory for 6 hours
 (`CACHE_TTL_SECONDS` to change), so visitors never spend the key's quota.

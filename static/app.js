@@ -4,7 +4,9 @@ const I18N = {
   ko: {
     title: "AI는 누구를 추천할까?",
     subtitle: "같은 카테고리, 다른 시장: 한국과 북미에서 AI가 추천하는 브랜드를 비교합니다.",
-    search: "카테고리 검색…",
+    search: "카테고리 검색… (예: 치킨, 병원, 커피)",
+    noResults: "검색 결과가 없습니다. 다른 단어로 시도해 보세요.",
+    searching: "GenRank에서 검색 중…",
     korea: "🇰🇷 한국",
     northAmerica: "🇺🇸 북미",
     edition: (d, m) => `에디션 ${d ?? "-"} · 방법론 ${m ?? "-"} · 주간 지수`,
@@ -33,7 +35,9 @@ const I18N = {
   en: {
     title: "Who does AI recommend?",
     subtitle: "Same category, different market: the brands AI recommends in Korea vs North America.",
-    search: "Search categories…",
+    search: "Search any category… (e.g. chicken, hospitals, coffee)",
+    noResults: "No categories found. Try another word.",
+    searching: "Searching GenRank…",
     korea: "🇰🇷 Korea",
     northAmerica: "🇺🇸 North America",
     edition: (d, m) => `Edition ${d ?? "-"} · methodology ${m ?? "-"} · weekly index`,
@@ -62,7 +66,9 @@ const I18N = {
   es: {
     title: "¿A quién recomienda la IA?",
     subtitle: "Misma categoría, distinto mercado: las marcas que la IA recomienda en Corea frente a Norteamérica.",
-    search: "Buscar categorías…",
+    search: "Busca cualquier categoría… (ej. pollo, hospitales, café)",
+    noResults: "Sin resultados. Prueba con otra palabra.",
+    searching: "Buscando en GenRank…",
     korea: "🇰🇷 Corea",
     northAmerica: "🇺🇸 Norteamérica",
     edition: (d, m) => `Edición ${d ?? "-"} · metodología ${m ?? "-"} · índice semanal`,
@@ -92,6 +98,8 @@ const I18N = {
 
 let lang = "ko";
 let categories = [];
+let featured = [];
+let searchTimer = null;
 let currentKey = null;
 let currentData = null;
 let selectedBrand = null; // {regionKey, index}
@@ -126,16 +134,23 @@ function renderChips(filter = "") {
   const q = filter.trim().toLowerCase();
   const box = $("chips");
   box.innerHTML = "";
-  categories
+  const shown = categories
     .filter((c) => !q || [c.name_en, c.name_ko, c.name_es, c.key]
-      .some((s) => (s || "").toLowerCase().includes(q)))
-    .forEach((cat) => {
+      .some((s) => (s || "").toLowerCase().includes(q)));
+  if (!shown.length) {
+    const p = document.createElement("p");
+    p.className = "no-results";
+    p.textContent = t().noResults;
+    box.appendChild(p);
+    return;
+  }
+  shown.forEach((cat) => {
       const btn = document.createElement("button");
       btn.className = "chip" + (cat.key === currentKey ? " active" : "");
       btn.textContent = categoryName(cat);
       btn.onclick = () => loadCompare(cat.key);
       box.appendChild(btn);
-    });
+  });
 }
 
 function barWidth(item, leaderScore, index) {
@@ -171,6 +186,14 @@ function renderRegion(prefix, region, monthly) {
     name.className = "name";
     name.textContent = item.name;
     row.append(rank, name);
+    if (item.previous_rank != null && item.rank != null) {
+      const move = document.createElement("span");
+      const diff = item.previous_rank - item.rank;
+      move.className = "move " + (diff > 0 ? "up" : diff < 0 ? "down" : "flat");
+      move.textContent = diff > 0 ? `▲${diff}` : diff < 0 ? `▼${-diff}` : "–";
+      move.title = t().prevRank(item.previous_rank);
+      row.append(move);
+    }
     const bar = document.createElement("div");
     bar.className = "bar";
     const fill = document.createElement("div");
@@ -328,6 +351,10 @@ $("brand-close").addEventListener("click", () => {
 
 async function loadCompare(key) {
   currentKey = key;
+  if (!categories.some((c) => c.key === key)) {
+    const known = featured.find((c) => c.key === key);
+    if (known) categories = [known, ...categories];
+  }
   selectedBrand = null;
   $("brand-sheet").hidden = true;
   renderChips($("search").value);
@@ -348,6 +375,7 @@ async function init() {
   const res = await fetch("/api/categories");
   const data = await res.json();
   categories = data.categories;
+  featured = data.categories;
   renderChrome();
   const wanted = categories.find((c) => c.key === params.get("category"));
   if (wanted) loadCompare(wanted.key);
@@ -373,6 +401,28 @@ $("share").addEventListener("click", async () => {
 document.querySelectorAll(".lang-switch button").forEach((b) => {
   b.onclick = () => { lang = b.dataset.lang; renderChrome(); syncUrl(); };
 });
-$("search").addEventListener("input", (e) => renderChips(e.target.value));
+$("search").addEventListener("input", (e) => {
+  const q = e.target.value.trim();
+  clearTimeout(searchTimer);
+  if (!q) { categories = featured; renderChips(""); return; }
+  renderChips(q);
+  if (q.length < 2) return;
+  searchTimer = setTimeout(async () => {
+    $("status").textContent = t().searching;
+    try {
+      const res = await fetch(`/api/categories?q=${encodeURIComponent(q)}`);
+      const data = await res.json();
+      if (data.categories && data.categories.length) {
+        const known = new Map([...featured, ...data.categories].map((c) => [c.key, c]));
+        categories = [...known.values()];
+        renderChips("");
+      } else if (data.live) {
+        categories = [];
+        renderChips("");
+      }
+    } catch (_) { /* keep local filtering */ }
+    $("status").textContent = "";
+  }, 450);
+});
 
 init();
